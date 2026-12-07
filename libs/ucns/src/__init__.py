@@ -1,273 +1,463 @@
-"""Public import namespace for the Unit Circle Number System package.
+# === MODULE_BUILD ===
+# id: ucns_geometry_public_surface
+#   module_name: __init__
+#   module_kind: facade
+#   summary: geometry-only UCNS public surface including exact scale/representation candidates
+#   owner: Erin Spencer
+#   public_surface: carrier geometry, framed Mobius root loop, exact Public Gonol carrier, Mobius vesica and seed geometry, exact modular orbit geometry, exact finite-origin axis-circle identity candidate, exact visible-circle gonal wave boundary trace, exact visible-circle displacement candidate, recursive carrier successor candidate, exact multiplicative scale-action candidate
+#   internal_surface: none
+#   auth_boundary: none
+#   storage_boundary: none
+#   network_boundary: none
+#   user_data_boundary: none
+#   admin_only: false
+#   tests: tests.test_public_gonol, tests.test_geometry_public_surface, tests.test_carrier, tests.test_modular_orbit, tests.test_axis_circle, tests.test_gonal_boundary_trace, tests.test_visible_displacement, tests.test_recursive_carrier, tests.test_scale_action
+#   rollout: active geometry-only package facade
+#   rollback: restore prior facade from Git history
+#   requires: directed_carrier_floor, ucns_native_mobius_geometry, ucns_public_gonol_geometry, ucns_mobius_vesica_candidate, ucns_mobius_seed_of_life_candidate, ucns_modular_orbit_geometry, ucns_axis_circle_position_candidate, ucns_gonal_boundary_trace, ucns_visible_displacement_candidate, ucns_recursive_carrier_successor_candidate, ucns_multiplicative_scale_action_candidate
+#   since: 2026-08-20
+#   unresolved: canonical completion of the full UCNS geometric construction
+# === END MODULE_BUILD ===
 
-The recursive factorization engine lives directly under this package. Public
-code should import from ``ucns`` and ``ucns.a0_safe``; ``ucns_recursive`` is only
-a deprecated compatibility shim.
+# === CONTRACTS ===
+# id: geometry_public_surface_excludes_nongeometric_domains
+#   given: the active ucns package facade is imported
+#   then: its declared public surface contains geometry only and removed lexical, semantic, EDCM, PTCNA, evaluator, and bridge modules are absent from the package tree
+#   class: safety
+#   since: 2026-08-20
+#
+# id: geometry_public_surface_includes_modular_orbit_geometry
+#   given: the active ucns package facade is imported
+#   then: the exact modular orbit geometry record, error, circle-position record, and builder are public without downstream domain semantics
+#   class: correctness
+#   since: 2026-09-05
+#
+# id: geometry_public_surface_includes_axis_circle_position_candidate
+#   given: the active ucns package facade is imported
+#   then: exact finite-origin axis-circle position identity, builder, and replay are public without labels or language semantics
+#   class: correctness
+#   since: 2026-10-05
+#
+# id: geometry_public_surface_includes_gonal_boundary_trace
+#   given: the active ucns package facade is imported
+#   then: exact visible-circle wave-mode traces, gonal boundary samples, continuum covering witnesses, and builders are public without downstream physical-selection semantics
+#   class: correctness
+#   since: 2026-09-05
+#
+# id: geometry_public_surface_includes_visible_displacement_candidate
+#   given: the active ucns package facade is imported
+#   then: the exact visible-circle displacement candidate record, error, builder, and replay are public with candidate standing
+#   class: correctness
+#   since: 2026-09-15
+#
+# id: geometry_public_surface_includes_radius_recursion_candidate
+#   given: the active ucns package facade is imported
+#   then: the exact radius-recursion candidate record, error, builder, and replay are public with candidate standing
+#   class: correctness
+#   since: 2026-09-15
+#
+# id: geometry_public_surface_includes_placement_frame_candidate
+#   given: the active ucns package facade is imported
+#   then: the exact placement-frame candidate record, error, builder, and replay are public with candidate standing
+#   class: correctness
+#   since: 2026-09-15
+#
+# id: geometry_public_surface_includes_displacement_law_candidates
+#   given: the active ucns package facade is imported
+#   then: the displacement-law candidate registry, composite record, error, builder, and replay are public with candidate standing
+#   class: correctness
+#   since: 2026-09-15
+#
+# id: geometry_public_surface_includes_displacement_falsification
+#   given: the active ucns package facade is imported
+#   then: the displacement falsification controls, report, error, and runner are public with falsification-selection standing
+#   class: correctness
+#   since: 2026-09-16
+#
+# id: geometry_public_surface_includes_lattice_carrier_candidate
+#   given: the active ucns package facade is imported
+#   then: the abstract lattice/carrier address, derivations, record, error, builder, and replay are public with candidate standing
+#   class: correctness
+#   since: 2026-09-16
+#
+# id: geometry_public_surface_includes_motion_candidate
+#   given: the active ucns package facade is imported
+#   then: the motion record, error, builder, replay, and the motion falsification controls and runner are public with candidate standing
+#   class: correctness
+#   since: 2026-09-19
+#
+# id: geometry_public_surface_includes_displacement_selection
+#   given: the active ucns package facade is imported
+#   then: the displacement selection controls, runner, and replay are public with scoped selection standing
+#   class: correctness
+#   since: 2026-09-19
+#
+# id: geometry_public_surface_includes_lifted_displacement_candidate
+#   given: the active ucns package facade is imported
+#   then: the lifted displacement record, error, builder, and replay are public with candidate standing
+#   class: correctness
+#   since: 2026-09-19
+#
+# id: geometry_public_surface_includes_lift_selection_candidates
+#   given: the active ucns package facade is imported
+#   then: the lift-selection builders, error, and controls runner are public with candidate standing
+#   class: correctness
+#   since: 2026-09-21
+#
+# id: geometry_public_surface_includes_scale_action_candidate
+#   given: the active ucns package facade is imported
+#   then: the exact domain-agnostic multiplicative scale action, application receipt, invariant helper, builders, and replay are public with candidate standing
+#   class: correctness
+#   since: 2026-09-23
+#
+# id: geometry_public_surface_includes_recursive_carrier_candidate
+#   given: the active ucns package facade is imported
+#   then: the recursive carrier successor builder, replay, and error are public with candidate standing
+#   class: correctness
+#   since: 2026-10-04
+# === END CONTRACTS ===
 
-Core recursive modules include ``canonical``, ``domains``, ``host_recovery``,
-``payload_system``, ``witness_matrix``, ``factor_search_v08``,
-``domain_status``, ``serialization``, ``factorization_result``,
-``object_record``, ``evidence_envelope``, ``recursive_codec``,
-``left_quotient``, ``store``, ``catalogue``, ``canonical_factorization``,
-``catalogue_pruning``, ``geometry_bridge``, ``bridge`` (the official
-cross-repository record adapter), and ``evidence`` (the downstream
-proof-status envelope).
+"""UCNS geometry.
+
+The active package surface is deliberately geometric: carriers, exact motion,
+Möbius constructions, geometric certificates, modular orbit geometry,
+visible-circle gonal wave boundary traces, and topological/prime geometry.
+Lexical semantics, corpora, morphology, definition recursion, evaluator
+frameworks, PTCNA state, and cross-stack adapters are not UCNS package content.
 """
 
-from .canonical import (
-    UCNSObject,
-    UNIT,
-    multiply,
-    is_unit,
-    is_multiplicative_unit,
+from .axis_circle import (
+    SCHEMA as AXIS_CIRCLE_SCHEMA,
+    VERSION as AXIS_CIRCLE_VERSION,
+    AxisCircleError,
+    AxisCirclePosition,
+    build_axis_circle_position,
+    replay_axis_circle_position,
 )
-from .factor_search_v08 import (
-    FactorSearchReport,
-    factor_search_report,
-    factor_search_v08,
-    payload_catalogue_fingerprint,
+from .carrier import (
+    LIFTED_PERIOD,
+    STRUCTURAL_NULL,
+    VISIBLE_PERIOD,
+    LiftedCarrierPoint,
+    VisibleCarrierPoint,
+    carrier_from_breadth,
+    deck_translate,
+    lifted_preimages,
+    project,
+    radius_from_breadth,
+    same_lifted_position,
+    same_visible_position,
 )
-from .catalogue_coverage import (
-    CatalogueCoverage,
-    CATALOGUE_COVERAGE_RULE_VERSION,
-    COVERAGE_CANONICAL_EXACT,
-    COVERAGE_CANONICAL_SUPERSET,
-    COVERAGE_UNCERTIFIED,
-    check_catalogue_coverage,
-    validate_catalogue_coverage,
-    coverage_matches_search_report,
+from .direct_mobius import (
+    DirectMobiusError,
+    NativeMobiusFrame,
+    NativeMobiusState,
+    STRUCTURAL_NULL_ORIGIN,
+    StructuralNullIdentity,
+    native_mobius_state,
 )
-
-# Codec
-from .recursive_codec import (
-    EncodingError,
-    recursive_decode,
-    recursive_encode,
+from .gonal_boundary_trace import (
+    CircleWaveCoveringTrace,
+    CircleWaveModeTrace,
+    GonalBoundarySample,
+    GonalBoundaryTraceError,
+    build_circle_wave_mode_trace,
+    pullback_circle_wave_trace,
 )
-
-# Algebraic primitives
-from .left_quotient import left_quotient, right_quotient
-
-# Domain / oracle predicates
-from .domains import (
-    DEPTH_MAX,
-    A_PLUS_MAX,
-    N_MIN_MAX,
-    S2,
-    ORACLE_ATOM_PAYLOADS,
-    ORACLE_CATALOGUE_RULE_VERSION,
-    generate_payload_catalogue,
-    in_domain,
-    depth_of,
-    is_oracle_atom,
-    is_in_oracle_class,
-    verified_domain_status,
+from .modular_orbit import (
+    CircularResiduePosition,
+    ModularOrbitError,
+    ModularOrbitGeometry,
+    build_modular_orbit_geometry,
 )
-
-# Typed domain-status metadata
-from .domain_status import (
-    DomainProofStatus,
-    DomainStatusMetadata,
-    VERIFIED_DOMAIN_LABELS,
-    domain_status_metadata,
-    is_verified_domain_label,
-    seq_prime_requires_scope,
-    status_for_object,
+from .public_gonol import (
+    PUBLIC_GONOL_157,
+    PUBLIC_GONOL_SHA256,
+    PublicGonolPosition,
+    public_gonol_function,
+    public_gonol_position,
+    public_gonol_sha256,
 )
-
-# Canonical serialization / stable identity hashes
-from .serialization import (
-    CANONICAL_SERIALIZATION_VERSION,
-    DEFAULT_HASH_ALGORITHM,
-    canonical_data,
-    canonical_json,
-    canonical_bytes,
-    stable_hash,
-    stable_hash_bytes,
+from .unicode_gonol import (
+    SPACE_SCALAR as UNICODE_SPACE_SCALAR,
+    UNICODE_SCALAR_MODULUS,
+    UnicodeGlyphGonol,
+    UnicodeScalarFrame,
+    UnicodeScalarPlacement,
+    build_unicode_scalar_frame,
+    unicode_glyph_gonol,
+    unicode_scalar_turn,
 )
-
-# Factorization result envelope
-from .factorization_result import (
-    FactorizationResultKind,
-    FactorizationResult,
-    NEGATIVE_CERTIFICATION_POLICY_VERSION,
-    factorization_result,
+from .visible_displacement import (
+    SCHEMA as VISIBLE_DISPLACEMENT_SCHEMA,
+    VERSION as VISIBLE_DISPLACEMENT_VERSION,
+    VisibleDisplacementError,
+    VisibleDisplacementRecord,
+    build_visible_displacement,
+    replay_visible_displacement,
 )
-
-# Object inspection record
-from .object_record import UCNSObjectRecord, object_record
-
-# Versioned serialized evidence envelopes
-from .evidence_envelope import (
-    BRIDGE_RECORD_SCHEMA_ID,
-    BRIDGE_RECORD_SCHEMA_VERSION,
-    FACTORIZATION_EVIDENCE_SCHEMA_ID,
-    FACTORIZATION_EVIDENCE_SCHEMA_VERSION,
-    UCNSBridgeRecord,
-    UCNSFactorizationEvidence,
-    bridge_record,
-    factorization_evidence,
+from .radius_recursion import (
+    SCHEMA as RADIUS_RECURSION_SCHEMA,
+    VERSION as RADIUS_RECURSION_VERSION,
+    RadiusRecursionError,
+    RadiusRecursionRecord,
+    build_radius_recursion,
+    replay_radius_recursion,
 )
-
-# Retrieval
-from .store import Match, OutOfDomainError, UCNSStore
-
-# Catalogue helpers
-from . import catalogue
-from .canonical_factorization import (
-    enumerate_factorizations,
-    canonical_factorization,
-    canonical_key,
+from .placement_frame import (
+    SCHEMA as PLACEMENT_FRAME_SCHEMA,
+    VERSION as PLACEMENT_FRAME_VERSION,
+    PlacementFrameError,
+    PlacementFrameRecord,
+    build_placement_frame,
+    replay_placement_frame,
 )
-from .catalogue_pruning import (
-    PAYLOAD_PRUNING_RULE_NAME,
-    PAYLOAD_PRUNING_RULE_VERSION,
-    PAYLOAD_PRUNING_PRESERVES_COVERAGE,
-    prime_support,
-    carrier_lcm,
-    prune_catalogue,
-    payload_support,
-    prune_payload_catalogue,
+from .displacement_law import (
+    SCHEMA as DISPLACEMENT_LAW_SCHEMA,
+    VERSION as DISPLACEMENT_LAW_VERSION,
+    DISPLACEMENT_LAW_CANDIDATES,
+    DisplacementLawError,
+    DisplacementRecord,
+    build_displacement,
+    replay_displacement,
 )
-
-# Official cross-repository bridge surface
-from .bridge import (
-    BRIDGE_SCHEMA,
-    BRIDGE_SCHEMA_VERSION,
-    BridgeImport,
-    BridgeValidationError,
-    export_bridge_record,
-    import_bridge_record,
+from .displacement_falsification import (
+    SCHEMA as DISPLACEMENT_FALSIFICATION_SCHEMA,
+    VERSION as DISPLACEMENT_FALSIFICATION_VERSION,
+    FALSIFIER_CONTROLS,
+    FalsificationError,
+    FalsificationReport,
+    run_falsification,
 )
-
-# Downstream proof-status evidence envelope
-from .evidence import (
-    UCNSEvidence,
-    no_proof_status,
-    evidence_from_construction,
-    evidence_from_bridge_import,
-    evidence_from_factorization_result,
+from .displacement_selection import (
+    SCHEMA as DISPLACEMENT_SELECTION_SCHEMA,
+    VERSION as DISPLACEMENT_SELECTION_VERSION,
+    SELECTION_CONTROLS,
+    DisplacementSelectionError,
+    run_modular_orbit_permutation_control,
+    run_displacement_selection,
+    replay_displacement_selection,
 )
-
-from .geometry_bridge import (
-    GeometricPoint,
-    HomomorphismResult,
-    check_injectivity,
-    compose,
-    homomorphism_check,
-    ucns_a_to_g,
+from .lattice_carrier import (
+    SCHEMA as LATTICE_CARRIER_SCHEMA,
+    VERSION as LATTICE_CARRIER_VERSION,
+    LatticeCarrierError,
+    LatticeAddress,
+    LatticeCarrierRecord,
+    build_lattice_address,
+    derive_lattice_from_deck_translations,
+    derive_lattice_from_modular_orbit,
+    build_lattice_carrier,
+    replay_lattice_carrier,
 )
+from .lifted_displacement import (
+    SCHEMA as LIFTED_DISPLACEMENT_SCHEMA,
+    VERSION as LIFTED_DISPLACEMENT_VERSION,
+    LiftedDisplacementError,
+    LiftedDisplacementRecord,
+    build_lifted_displacement,
+    replay_lifted_displacement,
+)
+from .epicyclic_graph import (
+    SCHEMA as EPICYCLIC_GRAPH_SCHEMA,
+    VERSION as EPICYCLIC_GRAPH_VERSION,
+    EpicyclicGraphError,
+    build_epicyclic_edge,
+    build_epicyclic_graph,
+    replay_epicyclic_graph,
+    run_epicyclic_graph_controls,
+)
+from .recursive_carrier import (
+    SCHEMA as RECURSIVE_CARRIER_SCHEMA,
+    VERSION as RECURSIVE_CARRIER_VERSION,
+    RecursiveCarrierError,
+    build_recursive_carrier,
+    replay_recursive_carrier,
+)
+from .lift_selection import (
+    SCHEMA as LIFT_SELECTION_SCHEMA,
+    VERSION as LIFT_SELECTION_VERSION,
+    LiftSelectionError,
+    build_provenance_interval_lift,
+    build_canonical_witness_lift,
+    run_lift_selection_controls,
+    run_lift_selection_gate,
+    replay_lift_selection_gate,
+)
+from .motion import (
+    SCHEMA as MOTION_SCHEMA,
+    VERSION as MOTION_VERSION,
+    MotionError,
+    MotionStepRecord,
+    MotionRecord,
+    build_motion,
+    replay_motion,
+)
+from .motion_falsification import (
+    SCHEMA as MOTION_FALSIFICATION_SCHEMA,
+    VERSION as MOTION_FALSIFICATION_VERSION,
+    MOTION_FALSIFIER_CONTROLS,
+    MotionFalsificationError,
+    run_motion_falsification,
+)
+from .scale_action import (
+    SCHEMA as SCALE_ACTION_SCHEMA,
+    VERSION as SCALE_ACTION_VERSION,
+    MultiplicativeScaleAction,
+    ScaleActionError,
+    ScaleActionRecord,
+    build_scale_action,
+    build_scale_action_record,
+    monomial_value,
+    replay_scale_action_record,
+)
+from .mobius_vesica import __all__ as _mobius_vesica_all
+from .mobius_vesica import *  # noqa: F401,F403 - geometric public module
+from .mobius_seed import __all__ as _mobius_seed_all
+from .mobius_seed import *  # noqa: F401,F403 - geometric public module
 
-__all__ = [
-    # algebraic core
-    "UCNSObject",
-    "UNIT",
-    "multiply",
-    "is_unit",
-    "is_multiplicative_unit",
-    "factor_search_v08",
-    "factor_search_report",
-    "FactorSearchReport",
-    "payload_catalogue_fingerprint",
-    # supplied catalogue coverage evidence
-    "CatalogueCoverage",
-    "CATALOGUE_COVERAGE_RULE_VERSION",
-    "COVERAGE_CANONICAL_EXACT",
-    "COVERAGE_CANONICAL_SUPERSET",
-    "COVERAGE_UNCERTIFIED",
-    "check_catalogue_coverage",
-    "validate_catalogue_coverage",
-    "coverage_matches_search_report",
-    # codec
-    "recursive_encode",
-    "recursive_decode",
-    "EncodingError",
-    # quotient primitives
-    "left_quotient",
-    "right_quotient",
-    # domains / oracle
-    "DEPTH_MAX",
-    "A_PLUS_MAX",
-    "N_MIN_MAX",
-    "S2",
-    "ORACLE_ATOM_PAYLOADS",
-    "ORACLE_CATALOGUE_RULE_VERSION",
-    "generate_payload_catalogue",
-    "in_domain",
-    "depth_of",
-    "is_oracle_atom",
-    "is_in_oracle_class",
-    "verified_domain_status",
-    # typed domain-status metadata
-    "DomainProofStatus",
-    "DomainStatusMetadata",
-    "VERIFIED_DOMAIN_LABELS",
-    "domain_status_metadata",
-    "status_for_object",
-    "is_verified_domain_label",
-    "seq_prime_requires_scope",
-    # canonical serialization / stable identity hashes
-    "CANONICAL_SERIALIZATION_VERSION",
-    "DEFAULT_HASH_ALGORITHM",
-    "canonical_data",
-    "canonical_json",
-    "canonical_bytes",
-    "stable_hash",
-    "stable_hash_bytes",
-    # factorization result envelope
-    "FactorizationResultKind",
-    "FactorizationResult",
-    "NEGATIVE_CERTIFICATION_POLICY_VERSION",
-    "factorization_result",
-    # object inspection record
-    "UCNSObjectRecord",
-    "object_record",
-    # versioned serialized evidence envelopes
-    "BRIDGE_RECORD_SCHEMA_ID",
-    "BRIDGE_RECORD_SCHEMA_VERSION",
-    "FACTORIZATION_EVIDENCE_SCHEMA_ID",
-    "FACTORIZATION_EVIDENCE_SCHEMA_VERSION",
-    "UCNSBridgeRecord",
-    "UCNSFactorizationEvidence",
-    "bridge_record",
-    "factorization_evidence",
-    # retrieval
-    "UCNSStore",
-    "Match",
-    "OutOfDomainError",
-    # catalogue helpers
-    "catalogue",
-    # canonical factor selection
-    "enumerate_factorizations",
-    "canonical_factorization",
-    "canonical_key",
-    # carrier-LCM law / carrier-support pruning
-    "PAYLOAD_PRUNING_RULE_NAME",
-    "PAYLOAD_PRUNING_RULE_VERSION",
-    "PAYLOAD_PRUNING_PRESERVES_COVERAGE",
-    "prime_support",
-    "carrier_lcm",
-    "prune_catalogue",
-    "payload_support",
-    "prune_payload_catalogue",
-    # official cross-repository bridge surface
-    "BRIDGE_SCHEMA",
-    "BRIDGE_SCHEMA_VERSION",
-    "BridgeImport",
-    "BridgeValidationError",
-    "export_bridge_record",
-    "import_bridge_record",
-    # downstream proof-status evidence envelope
-    "UCNSEvidence",
-    "no_proof_status",
-    "evidence_from_construction",
-    "evidence_from_bridge_import",
-    "evidence_from_factorization_result",
-    # geometry bridge: homomorphism proof UCNS-A ↔ UCNS-G
-    "GeometricPoint",
-    "ucns_a_to_g",
-    "compose",
-    "homomorphism_check",
-    "HomomorphismResult",
-    "check_injectivity",
-]
+__all__ = list(dict.fromkeys([
+    "AXIS_CIRCLE_SCHEMA",
+    "AXIS_CIRCLE_VERSION",
+    "AxisCircleError",
+    "AxisCirclePosition",
+    "CircleWaveCoveringTrace",
+    "CircleWaveModeTrace",
+    "CircularResiduePosition",
+    "DirectMobiusError",
+    "GonalBoundarySample",
+    "GonalBoundaryTraceError",
+    "LIFTED_PERIOD",
+    "LiftedCarrierPoint",
+    "ModularOrbitError",
+    "ModularOrbitGeometry",
+    "NativeMobiusFrame",
+    "NativeMobiusState",
+    "PUBLIC_GONOL_157",
+    "PUBLIC_GONOL_SHA256",
+    "PublicGonolPosition",
+    "UNICODE_SCALAR_MODULUS",
+    "UNICODE_SPACE_SCALAR",
+    "UnicodeGlyphGonol",
+    "UnicodeScalarFrame",
+    "UnicodeScalarPlacement",
+    "DISPLACEMENT_FALSIFICATION_SCHEMA",
+    "DISPLACEMENT_FALSIFICATION_VERSION",
+    "DISPLACEMENT_LAW_CANDIDATES",
+    "DISPLACEMENT_LAW_SCHEMA",
+    "DISPLACEMENT_LAW_VERSION",
+    "DISPLACEMENT_SELECTION_SCHEMA",
+    "DISPLACEMENT_SELECTION_VERSION",
+    "DisplacementLawError",
+    "EpicyclicGraphError",
+    "DisplacementSelectionError",
+    "DisplacementRecord",
+    "FALSIFIER_CONTROLS",
+    "FalsificationError",
+    "FalsificationReport",
+    "LATTICE_CARRIER_SCHEMA",
+    "LATTICE_CARRIER_VERSION",
+    "LIFTED_DISPLACEMENT_SCHEMA",
+    "LIFTED_DISPLACEMENT_VERSION",
+    "LIFT_SELECTION_SCHEMA",
+    "LIFT_SELECTION_VERSION",
+    "LatticeAddress",
+    "LatticeCarrierError",
+    "LatticeCarrierRecord",
+    "LiftedDisplacementError",
+    "LiftedDisplacementRecord",
+    "LiftSelectionError",
+    "PLACEMENT_FRAME_SCHEMA",
+    "PLACEMENT_FRAME_VERSION",
+    "PlacementFrameError",
+    "PlacementFrameRecord",
+    "RADIUS_RECURSION_SCHEMA",
+    "RADIUS_RECURSION_VERSION",
+    "RadiusRecursionError",
+    "RadiusRecursionRecord",
+    "SCALE_ACTION_SCHEMA",
+    "SCALE_ACTION_VERSION",
+    "ScaleActionError",
+    "ScaleActionRecord",
+    "MultiplicativeScaleAction",
+    "RECURSIVE_CARRIER_SCHEMA",
+    "RECURSIVE_CARRIER_VERSION",
+    "RecursiveCarrierError",
+    "STRUCTURAL_NULL",
+    "STRUCTURAL_NULL_ORIGIN",
+    "StructuralNullIdentity",
+    "VISIBLE_PERIOD",
+    "VISIBLE_DISPLACEMENT_SCHEMA",
+    "VISIBLE_DISPLACEMENT_VERSION",
+    "VisibleCarrierPoint",
+    "VisibleDisplacementError",
+    "VisibleDisplacementRecord",
+    "build_axis_circle_position",
+    "build_circle_wave_mode_trace",
+    "build_displacement",
+    "EPICYCLIC_GRAPH_SCHEMA",
+    "EPICYCLIC_GRAPH_VERSION",
+    "build_epicyclic_edge",
+    "build_epicyclic_graph",
+    "build_canonical_witness_lift",
+    "build_lattice_address",
+    "build_lattice_carrier",
+    "build_lifted_displacement",
+    "build_modular_orbit_geometry",
+    "build_motion",
+    "build_placement_frame",
+    "build_provenance_interval_lift",
+    "build_radius_recursion",
+    "build_scale_action",
+    "build_scale_action_record",
+    "build_recursive_carrier",
+    "build_visible_displacement",
+    "carrier_from_breadth",
+    "deck_translate",
+    "derive_lattice_from_deck_translations",
+    "derive_lattice_from_modular_orbit",
+    "lifted_preimages",
+    "MOTION_FALSIFIER_CONTROLS",
+    "MOTION_FALSIFICATION_SCHEMA",
+    "MOTION_FALSIFICATION_VERSION",
+    "MOTION_SCHEMA",
+    "MOTION_VERSION",
+    "MotionError",
+    "MotionFalsificationError",
+    "MotionRecord",
+    "MotionStepRecord",
+    "monomial_value",
+    "native_mobius_state",
+    "project",
+    "public_gonol_function",
+    "public_gonol_position",
+    "public_gonol_sha256",
+    "build_unicode_scalar_frame",
+    "unicode_glyph_gonol",
+    "unicode_scalar_turn",
+    "pullback_circle_wave_trace",
+    "radius_from_breadth",
+    "replay_axis_circle_position",
+    "replay_displacement",
+    "replay_epicyclic_graph",
+    "replay_displacement_selection",
+    "replay_lattice_carrier",
+    "replay_lifted_displacement",
+    "replay_motion",
+    "replay_placement_frame",
+    "replay_radius_recursion",
+    "replay_scale_action_record",
+    "replay_recursive_carrier",
+    "replay_visible_displacement",
+    "run_displacement_selection",
+    "run_epicyclic_graph_controls",
+    "run_falsification",
+    "run_lift_selection_controls",
+    "run_lift_selection_gate",
+    "replay_lift_selection_gate",
+    "run_modular_orbit_permutation_control",
+    "run_motion_falsification",
+    "SELECTION_CONTROLS",
+    "same_lifted_position",
+    "same_visible_position",
+] + list(_mobius_vesica_all) + list(_mobius_seed_all)))

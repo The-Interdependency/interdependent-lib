@@ -1,0 +1,33 @@
+{
+  "excluded": [
+    "README.md at any depth; consumer-owned README files are retained"
+  ],
+  "purpose": "maintenance mirrors, not runtime dependency pins or status transfer",
+  "schema": "interdependent-lib.source-mirrors.v1",
+  "sources": {
+    "aimmh": {
+      "commit": "d2486f8a8df887582d9920f838467baaca1c205d",
+      "package_path": "aimmh_lib",
+      "package_tree": "91faedf6e9f16046201bfbb58189951cfa155878",
+      "repository": "https://github.com/The-Interdependency/aimmh.git"
+    },
+    "pcea": {
+      "commit": "fda58140ca1e3012fa7debcec160a5f271a1930e",
+      "package_path": "pcea",
+      "package_tree": "749321c9d314f40748f8cd66e9adf1fb311c2b5d",
+      "repository": "https://github.com/The-Interdependency/PCEA.git"
+    },
+    "ptcna": {
+      "commit": "a3846288661a151e5f6198d2ef97b226b460d91f",
+      "package_path": "ptcna",
+      "package_tree": "d62847a12cb276332ec8bd6db1239e007925f1db",
+      "repository": "https://github.com/The-Interdependency/ptcna.git"
+    },
+    "ucns": {
+      "commit": "9e86f3ca1ae2cbd133539d6090206a16bc53ce46",
+      "package_path": "src/ucns",
+      "package_tree": "dd4e4d12c669097d19da63dd1164da19b77ca62a",
+      "repository": "https://github.com/The-Interdependency/ucns.git"
+    }
+  }
+}

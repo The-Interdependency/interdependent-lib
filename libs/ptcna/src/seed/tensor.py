@@ -1,54 +1,89 @@
-# ratios: loc_comments=47:37 imports_exports=3:3 calls_definitions=6:10
-"""Layer-2 tensor objects: the opaque circle carrier and the seed it produces.
+# ratios: loc_comments=54:71 imports_exports=6:2 calls_definitions=9:9
+"""Seed-layer tensor objects for composing circle tensors into seeds.
 
-pcta consumes **circle-tensors** (layer-1 / `pcna` output — circles carried by
-UCNS objects, each itself a tensor) and organizes a **variable** number of them
-into a **seed**, which is itself a tensor. Both objects are *structural
-scaffold*: their geometry routes, it does not learn. Per the stack map,
-back-propagation lives only in layer 1 (`pcna`); nothing here ever appears on an
-autodiff tape, so ``requires_grad`` is always ``False``.
+The seed layer imports the circle type owned by ``ptcna.circle`` and organizes
+a variable number of those circles into a seed tensor. It never defines a
+second circle type.
 
-The circle's *internal* structure (its tensors, the layer-1 step) is `pcna`'s
-business; pcta treats a circle as an **opaque payload host** with a stable
-identity and an anchor position, and never inspects or mutates it. The number of
-circles per seed is not fixed — the only invariant is that every circle is a
-tensor and the seed is itself a tensor.
+Usage:
+
+    from ptcna.circle import compose_circle
+    from ptcna.seed import compose_seed
+
+    seed = compose_seed([compose_circle(["n0"])])
+
+The seed preserves payload identity and ordering; it does not create gradients
+or claim a UCNS representation.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, List, Optional, Sequence, Tuple
+from typing import List, Optional, Sequence, Tuple
 
+from ..circle import CircleTensor
 
-@dataclass(frozen=True)
-class CircleTensor:
-    """An opaque layer-1 circle, hosted as a payload by a seed.
+# === MODULE_BUILD ===
+# module_id: ptcna.seed.tensor
+# purpose: host shared circle tensors in a non-differentiating seed structure
+# inputs: CircleTensor sequences, routing step, anchor order, optional identity
+# outputs: Seed, SeedMotion
+# nondeterminism: none
+# side_effects: none
+# public_surface: Seed, SeedMotion
+# internal_deps: ptcna.circle.CircleTensor
+# external_deps: python standard library
+# rollout: default enabled
+# hmmm:
+#   unresolved: exact future UCNS carrier profile
+# === END MODULE_BUILD ===
 
-    `payload` is whatever layer 1 produced (a tensor / weights handle); pcta
-    carries it losslessly and never reads into it. `anchor` is the circle's
-    position within its seed (assigned by heptagram routing); `identity` is a
-    stable tag for provenance.
-    """
+# === CONTRACTS ===
+# id: seed_hosts_shared_circle_type
+#   given: a sequence of ptcna.circle.CircleTensor objects
+#   then: Seed stores and returns those shared circle values without a duplicate circle class
+#
+# id: seed_payload_roundtrip
+#   given: hosted circles with opaque payloads
+#   then: tensor_payloads returns the exact payload objects in structural anchor order
+#
+# id: seed_is_non_differentiating
+#   given: any valid Seed
+#   then: requires_grad is false and the seed owns no backward operation
+# === END CONTRACTS ===
 
-    payload: Any
-    anchor: int = 0
-    identity: Optional[str] = None
-
-    @property
-    def requires_grad(self) -> bool:
-        # Geometry is non-differentiable scaffold; gradients live in pcna.
-        return False
+# === BOUNDARIES ===
+# trust_zone: in_process
+# data_classification: opaque caller payloads
+# authn: none
+# authz: none
+# secrets: none
+# network_boundary: none
+# storage_boundary: none
+# user_data: opaque payload references supplied by caller
+# sandboxing: caller process
+# privileged_ops: none
+# abuse_cases: treating structural routing as a differentiable or UCNS-owned computation
+# mitigations: immutable structural flags and explicit ownership boundary
+# unresolved: exact future UCNS carrier and producer profile
+# === END BOUNDARIES ===
 
 
 class Seed:
     """A seed tensor: a star-polygon grouping of a variable number of circles.
 
-    The seed is itself a tensor (it can be hosted by a layer-3 PTCA core exactly
+    The seed is itself a tensor (it can be hosted by a core-layer core exactly
     as a circle is hosted here). Its geometry — the anchor visitation order — is
     frozen structural scaffold produced by ``compose_seed``; it does not learn.
     """
 
-    __slots__ = ("circles", "routing_step", "anchor_order", "identity")
+    __slots__ = (
+        "circles",
+        "routing_step",
+        "anchor_order",
+        "n_min",
+        "face_state",
+        "identity",
+    )
 
     def __init__(
         self,
@@ -60,6 +95,8 @@ class Seed:
         self.circles: List[CircleTensor] = list(circles)
         self.routing_step = routing_step
         self.anchor_order = anchor_order
+        self.n_min = len(self.circles)
+        self.face_state = 0
         self.identity = identity
 
     @property
@@ -82,6 +119,14 @@ class Seed:
         by_anchor = {c.anchor: c for c in self.circles}
         return [by_anchor[a] for a in self.anchor_order]
 
+    def tensor_payloads(self) -> List[object]:
+        """Flatten exact circle payloads without inspecting their contents."""
+
+        payloads: List[object] = []
+        for circle in self.circle_tensors():
+            payloads.extend(circle.tensor_payloads())
+        return payloads
+
     def __repr__(self) -> str:  # pragma: no cover - convenience only
         ident = f" {self.identity!r}" if self.identity else ""
         return f"<Seed{ident} circles={self.n_circles} order={self.anchor_order}>"
@@ -89,7 +134,7 @@ class Seed:
 
 @dataclass(frozen=True)
 class SeedMotion:
-    """The structural **motion** a seed hands upward (to layer-3 PTCA core
+    """The structural **motion** a seed hands upward (to core-layer
     composition, and ultimately ZFAE inference).
 
     Formally, motion is the **Fickian flux** of the seed's composed field across
@@ -97,7 +142,7 @@ class SeedMotion:
     down its field gradient). This carrier captures the observable structure that
     flux rides on: the seed's identity and the star-polygon order its circles
     were routed in. It holds no weights and no autodiff gradient (those are
-    pcna's `weights`, a separate channel); the ``∇φ`` is the spatial field
+    the neural layer's `weights`, a separate channel); the ``∇φ`` is the spatial field
     gradient that drives diffusion, not a backprop gradient.
     """
 
@@ -105,4 +150,4 @@ class SeedMotion:
     routing_step: int
     anchor_order: Tuple[int, ...]
     circle_identities: Tuple[Optional[str], ...] = field(default_factory=tuple)
-# ratios: loc_comments=47:37 imports_exports=3:3 calls_definitions=6:10
+# ratios: loc_comments=54:71 imports_exports=6:2 calls_definitions=9:9
