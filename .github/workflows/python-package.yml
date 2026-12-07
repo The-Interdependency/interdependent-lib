@@ -5,6 +5,9 @@ on:
     paths:
       - "interdependent_lib/**"
       - "tests/**"
+      - "scripts/sync_libs.py"
+      - ".github/workflows/sync-libs.yml"
+      - "libs/**"
       - "pyproject.toml"
       - "README.md"
       - "CHANGELOG.md"
@@ -15,6 +18,9 @@ on:
     paths:
       - "interdependent_lib/**"
       - "tests/**"
+      - "scripts/sync_libs.py"
+      - ".github/workflows/sync-libs.yml"
+      - "libs/**"
       - "pyproject.toml"
       - "README.md"
       - "CHANGELOG.md"

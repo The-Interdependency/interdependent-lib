@@ -3,7 +3,7 @@ name: Sync lib folders from source repos
 on:
   workflow_dispatch:          # run manually from the Actions tab
   schedule:
-    - cron: "0 3 * * 1"       # every Monday at 03:00 UTC (disabled by default — uncomment to activate)
+    - cron: "0 3 * * 1"      # every Monday at 03:00 UTC
 
 jobs:
   sync:
@@ -15,41 +15,10 @@ jobs:
       - name: Checkout interdependent-lib
         uses: actions/checkout@v7.0.1
 
-      # ── PCEA ────────────────────────────────────────────────────────────────
-      - name: Sync pcea lib
-        run: |
-          rm -rf /tmp/pcea-src
-          git clone --depth 1 https://github.com/The-Interdependency/PCEA.git /tmp/pcea-src
-          mkdir -p libs/pcea/src
-          rsync -av --delete --exclude='README.md' /tmp/pcea-src/pcea/ libs/pcea/src/
+      - name: Resolve all producers and refresh source mirrors
+        run: python3 scripts/sync_libs.py
 
-      # ── PTCNA (consolidated prime-tensor stack) ─────────────────────────────
-      # Supersedes the former separate pcna / pcta / pcsa sync steps. One repo,
-      # four layers (neural/circle/seed/core) under the ptcna/ package.
-      - name: Sync ptcna package
-        run: |
-          rm -rf /tmp/ptcna-src
-          git clone --depth 1 https://github.com/The-Interdependency/ptcna.git /tmp/ptcna-src
-          mkdir -p libs/ptcna/src
-          rsync -av --delete --exclude='README.md' /tmp/ptcna-src/ptcna/ libs/ptcna/src/
-
-      # ── UCNS ────────────────────────────────────────────────────────────────
-      - name: Sync ucns lib
-        run: |
-          rm -rf /tmp/ucns-src
-          git clone --depth 1 https://github.com/The-Interdependency/ucns.git /tmp/ucns-src
-          mkdir -p libs/ucns/src
-          rsync -av --delete --exclude='README.md' /tmp/ucns-src/ucns/ libs/ucns/src/
-
-      # ── AIMMH ───────────────────────────────────────────────────────────────
-      - name: Sync aimmh lib
-        run: |
-          rm -rf /tmp/aimmh-src
-          git clone --depth 1 https://github.com/The-Interdependency/aimmh.git /tmp/aimmh-src
-          mkdir -p libs/aimmh/src
-          rsync -av --delete --exclude='README.md' /tmp/aimmh-src/aimmh_lib/ libs/aimmh/src/
-
-      # ── Commit if anything changed ─────────────────────────────────────────
+      # Only a complete successful sync reaches publication. Runtime pins are unchanged.
       - name: Commit synced files
         run: |
           git config user.name  "github-actions[bot]"
@@ -58,6 +27,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: sync lib sources from upstream repos [skip ci]"
+            git commit -m "chore: sync lib sources from upstream repos"
             git push
           fi
