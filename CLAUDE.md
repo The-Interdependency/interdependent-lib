@@ -31,7 +31,7 @@ Verified against `[project.optional-dependencies]` in `pyproject.toml`.
 | UCNS  | `ucns>=0.9.1`     | `ucns`  | Packaged | Unit Circle Number System; Python runtime stdlib-only; upstream formal scaffold is Mathlib-backed |
 | AIMMH | `aimmh-lib>=1.1.0`| `aimmh` | Packaged | AI Multimodel Multimodal Hub (five-letter) |
 | ZFAE  | —                 | —       | Conceptual (runtime lives in `a0`; no dist planned) | Zeta Function Alpha Echo (inference engine) |
-| METAPAT | —               | —       | FLAR; registered, not yet on PyPI | Meta Energy Theory — Axioms, Postulates, And Theorems (first-letter acronym repo; canon + unpublished `metapat` 0.0.1 src-layout package) |
+| METAPAT | —               | —       | FLAR; registered, not yet on PyPI | Meta Energy Theory — Axioms, Postulates, Theorems, and Theories (first-letter acronym repo; canon v5 and `metapat` 0.9.0 source package) |
 
 The prime-tensor stack is now the single `ptcna` package — neural (the only
 back-propagating layer) + circle/seed/core (auditing/timing tensors). PCEA is the

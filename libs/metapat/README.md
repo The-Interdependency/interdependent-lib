@@ -1,46 +1,29 @@
-# METAPAT — Meta Energy Theory: Axioms, Postulates, And Theorems
+# METAPAT — Meta Energy Theory
 
-**Source repo:** [The-Interdependency/METAPAT](https://github.com/The-Interdependency/METAPAT)
-(rename to lowercase `metapat` ratified — see [`docs/naming-migration.md`](../../docs/naming-migration.md))
-**Language:** Python 3.11+
-**PyPI:** *(not yet published — `metapat` 0.0.1 exists upstream as an unpublished src-layout package)*
-**Letters:** FLAR (first-letter acronym repo — each letter opens a word: **M**eta **E**nergy **T**heory **A**xioms **P**ostulates **A**nd **T**heorems)
+[Canon v5](https://github.com/The-Interdependency/metapat/tree/548420b2e9f0b3df4dacd99b65390b1c6910f7c0) · Axioms, Postulates, Theorems, and Theories
 
----
+[Chapter Zero](https://github.com/The-Interdependency/metapat/blob/548420b2e9f0b3df4dacd99b65390b1c6910f7c0/CHAPTER_ZERO.md) starts with being as self-referential creation. A common boundary constitutes a whole. Mutual boundaries distinguish and connect its constituents. The same thing participates as a simplex and is constituted as a tensor. Its state is the configuration of its constitutive relations.
 
-## What it is
+## Using the optional package
 
-METAPAT is the canonical source for **Meta Energy Theory** — a substrate-independent
-ontology of energy-state relation and transformation. It answers *"What questions do
-I ask?"* by finding shared question-forms among domains while refusing to let any
-domain redefine the root.
+The bundle registry reports whether Python can find `metapat`. A successful lookup alone establishes no canon version. The bundle has no PyPI extra for METAPAT. Install the reviewed source explicitly with Python 3.11 or newer.
 
-Root spine:
-
-```text
-Legible difference is distinction.
-Distinction defines boundaries.
-Boundaries define simplex.
-Boundary is simplex of distinction.
-Simplex holds or modifies energy in a state of being.
+```sh
+python -m pip install "metapat @ git+https://github.com/The-Interdependency/metapat.git@548420b2e9f0b3df4dacd99b65390b1c6910f7c0"
 ```
 
-The upstream repo carries the canon (`CHAPTER_ZERO.md`, `AXIOMS.md`, `POSTULATES.md`,
-`THEOREMS.md`, `GLOSSARY.md`, `DOMAIN_RESTRAINT.md`) plus an installable `metapat`
-package (`src/metapat/`: `canon.py`, `flow_plan.py`, `validation.py`) with executable
-theorem contract tests.
+Inspect the producer before using its records.
 
-## Status in the bundle
+```python
+import metapat
 
-- Registered in `interdependent_lib._REGISTRY` as `metapat` → import name `metapat`
-  (a package-unique import target exists upstream).
-- **No extra yet** — per `docs/dependency-policy.md`, libraries enter
-  `[project.optional-dependencies]` only after a stable PyPI release.
-- Not synced by `sync-libs.yml` (canon/doctrine repo; the stub here stays authoritative
-  for bundle-facing documentation).
+envelope = metapat.root_spine_module_envelope()
+if (envelope.canon_version, envelope.schema_version, envelope.canon_digest) != (
+    "metapat-canon-v5",
+    "3.0.0",
+    "786e2574cefc3da6962d430e9f87143b4c1c998715e2b74f4c42c69ed34b3f68",
+):
+    raise ValueError("The installed METAPAT producer differs from the reviewed v5 source")
+```
 
-## Boundary
-
-METAPAT is Energy Theory canon, kept distinct from EDCMBONE flesh/bone measurement and
-FLAR implementation detail (see skill-lib `meta/` skill). Declaring it here transfers
-no theorem/proof status in either direction.
+Follow the [producer migration guidance](https://github.com/The-Interdependency/metapat/blob/548420b2e9f0b3df4dacd99b65390b1c6910f7c0/docs/releases/metapat-canon-v5.md) when moving earlier consumers. Preserve prior records with their originating producer. This directory holds documentation only. The source repository owns semantics, and EDCM owns measurement.
