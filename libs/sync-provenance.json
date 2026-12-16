@@ -24,9 +24,9 @@
       "repository": "https://github.com/The-Interdependency/ptcna.git"
     },
     "ucns": {
-      "commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
+      "commit": "04846c8ae239a775d4d747c79515d5b816a783d4",
       "package_path": "src/ucns",
-      "package_tree": "19785b6c602851b43e119ff49e243e5d59f4034f",
+      "package_tree": "7fec8fc260f151fd7ef74d18cb259aa146113f2a",
       "repository": "https://github.com/The-Interdependency/ucns.git"
     }
   }
