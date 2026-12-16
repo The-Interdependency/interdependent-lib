@@ -57,7 +57,7 @@ _REGISTRY: dict[str, str | None] = {
     # Five-letter acronym libraries
     "aimmh": "aimmh_lib",
     # First-letter acronym libraries (FLAR)
-    "metapat": "metapat",    # Meta Energy Theory — Axioms, Postulates, And Theorems
+    "metapat": "metapat",    # Meta Energy Theory — Axioms, Postulates, Theorems, and Theories
 }
 
 

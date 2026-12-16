@@ -9,7 +9,7 @@ This directory contains per-library documentation and stub folders for each acro
 | [ucns/](ucns/README.md) | `ucns` | `ucns` | Unit Circle Number System |
 | [zfae/](zfae/README.md) | `zfae` | *(conceptual — runtime lives in `a0`, no dist planned)* | Zeta Function Alpha Echo |
 | [aimmh/](aimmh/README.md) | `aimmh_lib` | `aimmh-lib` | AI Multimodel Multimodal Hub |
-| [metapat/](metapat/README.md) | `metapat` | *(not yet on PyPI)* | Meta Energy Theory — Axioms, Postulates, And Theorems (FLAR — first-letter acronym repo) |
+| [metapat/](metapat/README.md) | `metapat` | *(not yet on PyPI)* | Meta Energy Theory — Axioms, Postulates, Theorems, and Theories (FLAR — first-letter acronym repo) |
 
 > Naming note: the org-wide rename + the **prime-tensor stack consolidation**
 > (pcna/pcta/pcsa → single `ptcna`) are ratified — see
