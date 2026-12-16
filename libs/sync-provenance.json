@@ -18,15 +18,15 @@
       "repository": "https://github.com/The-Interdependency/PCEA.git"
     },
     "ptcna": {
-      "commit": "d63eb0eb9071708a917cb8b16d8f021c364949d2",
+      "commit": "4a396551f3b3aa3446aca0f15af8cb96782d9528",
       "package_path": "ptcna",
-      "package_tree": "77025ebe997e9e8dca4fd2ec3613566a626db040",
+      "package_tree": "2da1e7f9f6ed22258fc6cbe9d54fc6bc5d0676f4",
       "repository": "https://github.com/The-Interdependency/ptcna.git"
     },
     "ucns": {
-      "commit": "cc7aba9a50dd5ce562dacd6e1065cd775599d25f",
+      "commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
       "package_path": "src/ucns",
-      "package_tree": "c53de5f586d3a8467517d41c69d240185a886b63",
+      "package_tree": "19785b6c602851b43e119ff49e243e5d59f4034f",
       "repository": "https://github.com/The-Interdependency/ucns.git"
     }
   }

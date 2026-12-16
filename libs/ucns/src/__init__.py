@@ -82,7 +82,7 @@
 #
 # id: geometry_public_surface_includes_motion_candidate
 #   given: the active ucns package facade is imported
-#   then: the motion record, error, builder, replay, and the motion falsification controls and runner are public with candidate standing
+#   then: the motion record, error and builder are public with candidate standing
 #   class: correctness
 #   since: 2026-09-19
 #
@@ -195,7 +195,6 @@ from .visible_displacement import (
     VisibleDisplacementError,
     VisibleDisplacementRecord,
     build_visible_displacement,
-    replay_visible_displacement,
 )
 from .radius_recursion import (
     SCHEMA as RADIUS_RECURSION_SCHEMA,
@@ -203,7 +202,6 @@ from .radius_recursion import (
     RadiusRecursionError,
     RadiusRecursionRecord,
     build_radius_recursion,
-    replay_radius_recursion,
 )
 from .placement_frame import (
     SCHEMA as PLACEMENT_FRAME_SCHEMA,
@@ -211,7 +209,6 @@ from .placement_frame import (
     PlacementFrameError,
     PlacementFrameRecord,
     build_placement_frame,
-    replay_placement_frame,
 )
 from .displacement_law import (
     SCHEMA as DISPLACEMENT_LAW_SCHEMA,
@@ -220,7 +217,6 @@ from .displacement_law import (
     DisplacementLawError,
     DisplacementRecord,
     build_displacement,
-    replay_displacement,
 )
 from .displacement_falsification import (
     SCHEMA as DISPLACEMENT_FALSIFICATION_SCHEMA,
@@ -237,7 +233,6 @@ from .displacement_selection import (
     DisplacementSelectionError,
     run_modular_orbit_permutation_control,
     run_displacement_selection,
-    replay_displacement_selection,
 )
 from .lattice_carrier import (
     SCHEMA as LATTICE_CARRIER_SCHEMA,
@@ -249,7 +244,6 @@ from .lattice_carrier import (
     derive_lattice_from_deck_translations,
     derive_lattice_from_modular_orbit,
     build_lattice_carrier,
-    replay_lattice_carrier,
 )
 from .lifted_displacement import (
     SCHEMA as LIFTED_DISPLACEMENT_SCHEMA,
@@ -257,7 +251,6 @@ from .lifted_displacement import (
     LiftedDisplacementError,
     LiftedDisplacementRecord,
     build_lifted_displacement,
-    replay_lifted_displacement,
 )
 from .epicyclic_graph import (
     SCHEMA as EPICYCLIC_GRAPH_SCHEMA,
@@ -265,7 +258,6 @@ from .epicyclic_graph import (
     EpicyclicGraphError,
     build_epicyclic_edge,
     build_epicyclic_graph,
-    replay_epicyclic_graph,
     run_epicyclic_graph_controls,
 )
 from .recursive_carrier import (
@@ -273,7 +265,6 @@ from .recursive_carrier import (
     VERSION as RECURSIVE_CARRIER_VERSION,
     RecursiveCarrierError,
     build_recursive_carrier,
-    replay_recursive_carrier,
 )
 from .lift_selection import (
     SCHEMA as LIFT_SELECTION_SCHEMA,
@@ -283,7 +274,6 @@ from .lift_selection import (
     build_canonical_witness_lift,
     run_lift_selection_controls,
     run_lift_selection_gate,
-    replay_lift_selection_gate,
 )
 from .motion import (
     SCHEMA as MOTION_SCHEMA,
@@ -292,14 +282,6 @@ from .motion import (
     MotionStepRecord,
     MotionRecord,
     build_motion,
-    replay_motion,
-)
-from .motion_falsification import (
-    SCHEMA as MOTION_FALSIFICATION_SCHEMA,
-    VERSION as MOTION_FALSIFICATION_VERSION,
-    MOTION_FALSIFIER_CONTROLS,
-    MotionFalsificationError,
-    run_motion_falsification,
 )
 from .scale_action import (
     SCHEMA as SCALE_ACTION_SCHEMA,
@@ -310,7 +292,6 @@ from .scale_action import (
     build_scale_action,
     build_scale_action_record,
     monomial_value,
-    replay_scale_action_record,
 )
 from .mobius_vesica import __all__ as _mobius_vesica_all
 from .mobius_vesica import *  # noqa: F401,F403 - geometric public module
@@ -418,13 +399,9 @@ __all__ = list(dict.fromkeys([
     "derive_lattice_from_deck_translations",
     "derive_lattice_from_modular_orbit",
     "lifted_preimages",
-    "MOTION_FALSIFIER_CONTROLS",
-    "MOTION_FALSIFICATION_SCHEMA",
-    "MOTION_FALSIFICATION_VERSION",
     "MOTION_SCHEMA",
     "MOTION_VERSION",
     "MotionError",
-    "MotionFalsificationError",
     "MotionRecord",
     "MotionStepRecord",
     "monomial_value",
@@ -440,25 +417,12 @@ __all__ = list(dict.fromkeys([
     "pullback_circle_wave_trace",
     "radius_from_breadth",
     "replay_axis_circle_position",
-    "replay_displacement",
-    "replay_epicyclic_graph",
-    "replay_displacement_selection",
-    "replay_lattice_carrier",
-    "replay_lifted_displacement",
-    "replay_motion",
-    "replay_placement_frame",
-    "replay_radius_recursion",
-    "replay_scale_action_record",
-    "replay_recursive_carrier",
-    "replay_visible_displacement",
     "run_displacement_selection",
     "run_epicyclic_graph_controls",
     "run_falsification",
     "run_lift_selection_controls",
     "run_lift_selection_gate",
-    "replay_lift_selection_gate",
     "run_modular_orbit_permutation_control",
-    "run_motion_falsification",
     "SELECTION_CONTROLS",
     "same_lifted_position",
     "same_visible_position",
